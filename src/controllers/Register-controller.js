@@ -10,6 +10,7 @@ import { log } from "console";
 // a custom method in Model is only can availbable to called via document its self
 function tokenGenerate(userDocument)
 {
+ console.log("user is now",userDocument)
  let {tokenWithoutHash,tokenExpiry,hashedToken}=userDocument.GenerateTokenWithoutData()
 
  return {
@@ -41,8 +42,9 @@ let registerController=asyncHandler(
 
         // findone returns the whole document or null in the case of not find anything
         if(existUser)
-        {
-            throw new apiError(202,"user already exist")
+        {   
+            // res.status(501).json(new apiResponse(501,"user already exist",{email:email}))
+            throw new apiError(501,"email already in use")
     
         }
         // in the case of falsy value as here is null

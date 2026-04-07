@@ -27,9 +27,11 @@ async function (req,res,next)
     userDocument.refreshToken=RefreshToken
     await userDocument.save({validateBeforeSave:false})
     let options={
-        Httponly:true,
-        secure:true
+        httpOnly:false,
+        secure:false,
+        sameSite:"lax"
     }
+    console.log("the jwt accss is",AccessToken)
     res.cookie("AccessToken",AccessToken,options)
     res.cookie("RefreshToken",RefreshToken,options)
     res.status(201).json(
@@ -41,7 +43,7 @@ async function (req,res,next)
     else{
         throw new apiError(402,"password is not valid")
     }
-    return next()
+    return
     }
     throw new apiError(402,"email is not valid")
 }    

@@ -6,7 +6,9 @@ import User from "../models/user-model.js";
 
 let authMiddlware=asyncHandler(
     async function (req,res,next) {
+            console.log(req.cookies)
             let AccessToken=req.cookies?.AccessToken
+            console.log("access toke is",AccessToken)
             try {
                 //it return payload data if we use synchronously
                let decodedToken=jwt.verify(AccessToken,process.env.ACCESS_TOKEN_SECRET)

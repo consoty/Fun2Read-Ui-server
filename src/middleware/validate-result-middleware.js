@@ -10,7 +10,9 @@ if(result.isEmpty())
     return next()
 }
 else{
-   throw new apiError(402,"data is not in well format")
+    let arrayData=validationResult(req).array()
+    console.log("som error are here",arrayData)
+   throw new apiError(402,"something went wrong")
 }
 }
 

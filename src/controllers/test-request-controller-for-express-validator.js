@@ -10,7 +10,6 @@ function testValidateControl(req,res)
     console.log("hello ")
     // query("person").notEmpty()
     const result=validationResult(req)
-    console.log(result)
     if(result.isEmpty())
     {
         res.send(`hello user name is here somedata is coming ${req.query.person}`)
